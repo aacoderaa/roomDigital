@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanyuri's Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Reenie+Beanie&family=Shadows+Into+Light&family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="stage" id="stage">
+    <!-- Wooden desk surface -->
+    <div class="desk" aria-hidden="true">
+      <svg class="desk-wood">
+      <defs>
+        <linearGradient id="woodBase" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b98150"/>
+          <stop offset=".55" stop-color="#a46b3b"/>
+          <stop offset="1" stop-color="#8a5730"/>
+        </linearGradient>
+        <filter id="woodGrain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.0016 0.05" numOctaves="5" seed="11"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.12  0 0 0 0 0.05  2.3 0 0 0 -0.9"/>
+        </filter>
+        <filter id="woodFine" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.55" numOctaves="2" seed="4"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0.22  0 0 0 0 0.11  0 0 0 0 0.04  1.3 0 0 0 -0.5"/>
+        </filter>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#woodBase)"/>
+      <rect width="100%" height="100%" filter="url(#woodGrain)"/>
+      <rect width="100%" height="100%" filter="url(#woodFine)" opacity=".55"/>
+    </svg>
+    <div class="desk-planks"></div>
+    </div>
+
+    <h1 class="sr-only">Sanyuri's Portfolio: an explorable desk. Click objects to learn more.</h1>
+
+    <!-- Top left: stack of books -->
+    <button id="books" class="obj clickable tall" data-panel="reading" aria-label="Stack of books: current read">
+      <div class="book b1"></div>
+      <div class="book b2"></div>
+      <div class="book b3">
+        <div class="cover">
+          <span class="cover-art"></span>
+          <span class="cover-title" id="coverTitle">Book Title</span>
+          <span class="cover-author" id="coverAuthor">Author Name</span>
+        </div>
+        <span class="bookmark"></span>
+      </div>
+      <span class="tag">current read</span>
+    </button>
+
+    <!-- Top middle: spiral notepad -->
+    <button id="notepad" class="obj clickable" data-panel="skills" aria-label="Notepad: skills">
+      <div class="pad grain">
+        <span class="pad-title">skills</span>
+        <svg class="pad-underline" viewBox="0 0 140 16" aria-hidden="true"><path d="M3 9 C 30 3, 60 13, 90 7 S 128 6, 137 8" fill="none" stroke="#24407a" stroke-width="3" stroke-linecap="round" filter="url(#pencil)"/></svg>
+        <ul class="pad-list" id="padList"></ul>
+      </div>
+      <div class="coils" id="coils"></div>
+      <span class="tag">skills</span>
+    </button>
+
+    <!-- Top right: laptop -->
+    <button id="laptop" class="obj clickable tall" data-panel="projects" aria-label="Computer: projects">
+      <div class="lid">
+        <div class="screen">
+          <div class="desk-icons"><i class="folder"></i><i class="folder"></i><i class="folder"></i></div>
+          <div class="win">
+            <div class="win-bar"><em>projects</em><span>&times;</span></div>
+            <div class="win-body"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="taskbar"></div>
+          <span class="glare"></span>
+        </div>
+      </div>
+      <div class="hinge"></div>
+      <div class="base">
+        <div class="keyboard" id="keyboard"></div>
+        <div class="trackpad"></div>
+        <span class="groove"></span>
+      </div>
+      <span class="tag">my projects</span>
+    </button>
+
+    <!-- Mouse (decorative) -->
+    <div id="mouse" class="obj" aria-hidden="true"><span class="m-btn m-left"></span><span class="m-btn m-right"></span><span class="wheel"></span></div>
+
+    <!-- Middle left: phone -->
+    <button id="phone" class="obj clickable" data-panel="contact" aria-label="Phone: contact info">
+      <div class="phone-body">
+        <div class="phone-screen">
+          <span class="cam"></span>
+          <div class="lock-time" id="lockTime">10:24</div>
+          <div class="lock-date" id="lockDate">Wednesday, December 23</div>
+          <div class="notif">
+            <b>Messages &middot; now</b>
+            <span>Let's connect! Tap for my contact info.</span>
+          </div>
+          <span class="homebar"></span>
+          <span class="phone-glare"></span>
+        </div>
+      </div>
+      <span class="tag">contact</span>
+    </button>
+
+    <!-- Center: lined paper with colored pencil title -->
+    <div id="sheet" class="obj flat">
+      <div class="paper-lined grain">
+        <span class="hole" style="top:84px"></span>
+        <span class="hole" style="top:270px"></span>
+        <span class="hole" style="top:456px"></span>
+      </div>
+      <svg class="sheet-art" viewBox="0 0 440 560" aria-hidden="true">
+        <g filter="url(#pencilReal)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path id="hatch" stroke="#f2c94c" stroke-width="5" opacity=".5"/>
+          <polygon points="392,117 396.4,128.9 409.1,129.4 399.1,137.3 402.6,149.6 392,142.5 381.4,149.6 384.9,137.3 374.9,129.4 387.6,128.9" stroke="#f07a2a" stroke-width="3.2"/>
+          <path d="M70 128 l-10 -8 M74 118 l-4 -12 M84 116 l4 -11" stroke="#2b7bd0" stroke-width="3"/>
+          <path d="M82 310 C 140 299, 200 318, 260 305 S 345 300, 372 306" stroke="#2b7bd0" stroke-width="4"/>
+          <path d="M96 320 C 160 311, 240 325, 300 315 S 350 313, 362 316" stroke="#7a4bc2" stroke-width="3"/>
+          <path d="M100 476 c 4 -2 8 2 6 6 c -3 6 -12 4 -13 -3 c -2 -10 10 -16 18 -10 c 10 8 4 24 -10 24 c -14 0 -22 -14 -16 -26" stroke="#36a15a" stroke-width="3"/>
+          <path d="M360 488 C 340 474, 344 458, 356 462 C 360 463, 360 468, 360 470 C 360 468, 361 463, 365 462 C 377 458, 381 474, 360 488 Z" stroke="#e0559a" stroke-width="3" fill="rgba(224,85,154,.22)"/>
+        </g>
+        <g filter="url(#pencilReal)">
+          <g id="titleName" transform="rotate(-2.2 240 180)"></g>
+          <g id="titleWord" transform="rotate(-1.2 240 280)"></g>
+          <text class="pencil-sub" x="88" y="390" transform="rotate(-1.6 230 380)">click on the computer!</text>
+          <path d="M386 374 C 410 362, 420 342, 414 318 M403 329 L414 315 L422 331" fill="none" stroke="#47474d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Colored pencils (decorative) -->
+    <span class="obj pencil" id="pencil1" style="--c:#d8323f" aria-hidden="true"></span>
+    <span class="obj pencil" id="pencil2" style="--c:#2b6fc0" aria-hidden="true"></span>
+    <span class="obj pencil" id="pencil3" style="--c:#2f9a52" aria-hidden="true"></span>
+
+    <!-- Bottom right: colored paper, about me -->
+    <button id="about" class="obj clickable flat" data-panel="about" aria-label="Blue paper: about me">
+      <div class="cardstock grain">
+        <span class="about-text">about me</span>
+        <svg class="about-doodle" viewBox="0 0 60 60" aria-hidden="true">
+          <g fill="none" stroke="#1f3550" stroke-width="2.6" stroke-linecap="round" filter="url(#pencil)">
+            <circle cx="30" cy="30" r="22"/>
+            <path d="M21 25 v3 M39 25 v3 M19 36 C 24 44, 36 44, 41 36"/>
+          </g>
+        </svg>
+      </div>
+      <span class="flap"></span>
+      <span class="tape"></span>
+      <span class="tag">about me</span>
+    </button>
+
+    <!-- Bottom left: photos -->
+    <button id="photos" class="obj clickable" data-panel="photos" aria-label="Stack of photos: me">
+      <div class="polaroid p1 grain"><div class="pic scene-sunset"></div></div>
+      <div class="polaroid p2 grain"><div class="pic scene-hills"></div></div>
+      <div class="polaroid p3 grain"><div class="pic scene-me" id="mePic"></div><span class="cap">me!</span></div>
+      <span class="tag up">photos of me</span>
+    </button>
+  </main>
+
+  <div class="desk-light" aria-hidden="true"></div>
+
+  <!-- The one pop-up window -->
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="panel-card">
+      <header class="panel-head">
+        <div>
+          <p class="panel-kicker" id="panelKicker"></p>
+          <h2 class="panel-title" id="panelTitle"></h2>
+        </div>
+        <button class="panel-close" id="panelClose" aria-label="Close">&times;</button>
+      </header>
+      <div class="panel-body" id="panelBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Shared SVG filters -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- realistic colored pencil: paper tooth + uneven hand pressure -->
+    <filter id="pencilReal" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.15 0.75" numOctaves="2" seed="5" result="tooth"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="pressure"/>
+      <feDisplacementMap in="SourceGraphic" in2="tooth" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+      <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.4 0 0 0 -1.05" result="toothMask"/>
+      <feColorMatrix in="pressure" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 0.05" result="pressMask"/>
+      <feComposite in="toothMask" in2="pressMask" operator="in" result="mask"/>
+      <feComposite in="wob" in2="mask" operator="in"/>
+    </filter>
+    <filter id="pencil" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="2" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="wobble"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.95" result="grainMask"/>
+      <feComposite in="wobble" in2="grainMask" operator="in"/>
+    </filter>
+  </svg>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
