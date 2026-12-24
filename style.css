@@ -306,7 +306,7 @@ body.portrait #photos  { left: 60px;  top: 1220px; }
   background: rgba(255,255,255,.2); display: flex; flex-direction: column; gap: 3px;
   font: 400 9.5px/1.3 "Inter", sans-serif;
 }
-.notif b { font-weight: 600; font-size: 8.5px; opacity: .8; text-transform: uppercase; letter-spacing: .04em; }
+.notif b { font-weight: 600; font-size: 10.5px; opacity: .8; text-transform: uppercase; letter-spacing: .04em; }
 .homebar { position: absolute; left: 50%; bottom: 8px; width: 48px; height: 4px; transform: translateX(-50%); border-radius: 3px; background: rgba(255,255,255,.7); }
 .phone-glare { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, rgba(255,255,255,.16) 0 34%, rgba(255,255,255,0) 34.5%); }
 

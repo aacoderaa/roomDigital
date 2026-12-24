@@ -40,41 +40,40 @@ window.PORTFOLIO = {
   /* Blue paper -> about me */
   about: {
     paragraphs: [
-      "Hi! I'm Sanyuri. This is a placeholder bio. Write a couple of sentences about who you are, what you're studying or working on, and what gets you excited.",
-      "Add a second paragraph about what you're looking for (internships, collaborations, freelance work) or what you like to do when you're away from the desk."
+      "Hi! I'm Sanyuri. I study Computer Science and this is my portfolio! I like to code and create projects, and in my free time, I'm usually finding new books to read.",
+      "I'm always eager to explore CS through a mathematical sense, which is why I am also seeking a double math major.",
+      "In addition to academics, I enjoy participating in technical research and contributing to the tech field!"
     ],
     facts: [
-      { label: "Based in", value: "Your City" },
-      { label: "Studying", value: "Your Major / Field" },
-      { label: "Currently", value: "What you're up to right now" },
-      { label: "Loves", value: "Three things you love" }
+      { label: "Studying", value: "Computer Science" },
+      { label: "Currently", value: "Celebrating all the holidays!" },
+      { label: "Loves", value: "late-night walks, leetcoding with my roommate, and trying new baking recipes" }
     ]
   },
 
   /* Notepad -> skills (the first three items also appear written on the notepad) */
   skills: [
     { group: "Languages", items: ["JavaScript", "Python", "HTML & CSS", "Java"] },
-    { group: "Tools", items: ["Git", "VS Code", "Figma", "Excel"] },
-    { group: "Other", items: ["UI Design", "Writing", "Public Speaking", "Teamwork"] }
+    { group: "Tools", items: ["Git", "VS Code", "Figma", "Excel", "Claude", "VS Code"] },
+    { group: "Other", items: ["UI Design", "Writing", "Public Speaking", "Teamwork", "Research"] }
   ],
 
   /* Book stack -> current read (the title and author are also printed on the top book) */
   reading: {
-    title: "Book Title",
-    author: "Author Name",
+    title: "~~~~ ~~~~ ~~~~ ~~~~",
+    author: "~~~~ ~~~~~",
     coverColor: "#22395c",
-    currentPage: 142,
-    totalPages: 320,
-    note: "Placeholder: a sentence on why you picked it up or what you think so far.",
-    upNext: ["Next Book, by Someone", "Another Book, by Someone Else"]
+    currentPage: 2,
+    totalPages: 39,
+    note: "I read White Nights by this same author recently and really liked it, so I want to explore more of his collection.",
+    upNext: ["Brother's Karamazov, by Fyodor Dostoevsky"]
   },
 
   /* Phone -> contact */
   contact: [
-    { label: "Email", value: "you@example.com", href: "mailto:you@example.com" },
-    { label: "LinkedIn", value: "linkedin.com/in/yourname", href: "#" },
-    { label: "GitHub", value: "github.com/yourname", href: "#" },
-    { label: "Instagram", value: "@yourhandle", href: "#" }
+    { label: "Email", value: "spcode0101@gmail.com", href: "mailto:spcode0101@gmail.com" },
+    { label: "LinkedIn", value: "www.linkedin.com/sanyuri-puri", href: "https://www.linkedin.com/in/sanyuri-puri-5b286b446" },
+    { label: "GitHub", value: "github.com/aacoderaa", href: "https://github.com/aacoderaa" },
   ],
 
   /* Photo stack -> me. Put image files in a "photos" folder and set src, e.g. "photos/me-1.jpg".
