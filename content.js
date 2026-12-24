@@ -60,8 +60,8 @@ window.PORTFOLIO = {
 
   /* Book stack -> current read (the title and author are also printed on the top book) */
   reading: {
-    title: "~~~~ ~~~~ ~~~~ ~~~~",
-    author: "~~~~ ~~~~~",
+    title: "Crime and Punishment",
+    author: "Fyodor Dostoevsky",
     coverColor: "#22395c",
     currentPage: 2,
     totalPages: 39,
