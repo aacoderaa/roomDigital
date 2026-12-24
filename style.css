@@ -164,7 +164,7 @@ body.portrait #photos  { left: 60px;  top: 1220px; }
   content: ""; position: absolute; left: -18px; right: -18px; bottom: -12px; height: 2px;
   background: rgba(243, 230, 200, .55); border-radius: 2px;
 }
-.cover-title { font: 700 19px/1.2 "Libre Baskerville", Georgia, serif; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.cover-title { font: 700 19px/1.2 "Libre Baskerville", Georgia, serif; font-weight: bold; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
 .cover-author { margin-top: auto; font: 500 9px/1 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
 .bookmark { /* paper bookmark sticking out of the top */
   position: absolute; right: 28px; top: -24px; width: 22px; height: 40px; z-index: -1;
